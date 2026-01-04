@@ -1,0 +1,230 @@
+/* MODERN SAĞLIK PORTALI RENK PALETİ */
+:root {
+    --primary: #00b894;    /* Canlı Turkuaz (Sağlık Teması) */
+    --secondary: #0984e3;  /* Profesyonel Mavi */
+    --dark: #2d3436;       /* Koyu Gri/Siyah */
+    --light: #dfe6e9;      /* Açık Gri Arkaplan Elementleri */
+    --white: #ffffff;      /* Saf Beyaz */
+    --danger: #d63031;     /* Uyarı Kırmızısı */
+}
+
+/* GENEL SIFIRLAMA VE FONT AYARI */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Modern ve okunaklı font */
+}
+
+body {
+    background-color: #f4f7f9; /* Göz yormayan açık gri arkaplan */
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER (ÜST BÖLÜM) --- */
+.navbar {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a {
+    color: var(--white);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+}
+
+/* --- ANA LAYOUT (3'LÜ PANEL YAPISI) --- */
+.main-wrapper {
+    display: grid;
+    grid-template-columns: 260px 1fr 300px; /* Sol, Orta, Sağ genişlikleri */
+    gap: 25px;
+    width: 95%;
+    max-width: 1500px;
+    margin: 30px auto;
+    flex: 1; /* Footer'ı aşağı itmek için */
+}
+
+/* --- PANEL VE KART TASARIMLARI --- */
+.panel-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f4f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- HIZLI ERİŞİM BUTONLARI (SOL PANEL) --- */
+.quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #f8fafb;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border-left: 5px solid var(--primary);
+}
+
+.quick-btn:hover {
+    background: var(--white);
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* --- LİSTE ÖĞELERİ (PANEL İÇİ) --- */
+.panel-list {
+    list-style: none;
+}
+
+.panel-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.panel-list li b {
+    color: var(--dark);
+}
+
+/* --- TABLO TASARIMI (ORTA PANEL) --- */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    border-bottom: 2px solid #eee;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f9f9f9;
+    font-size: 0.9rem;
+}
+
+tr:hover {
+    background-color: #fcfdfe;
+}
+
+/* --- BUTONLAR --- */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #00a383; transform: translateY(-2px); }
+
+/* --- FOOTER (ALT BÖLÜM) --- */
+footer {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: auto;
+}
+
+/* --- RESPONSIVE (MOBİL UYUMLULUK) --- */
+@media (max-width: 1200px) {
+    .main-wrapper {
+        grid-template-columns: 250px 1fr; /* Sağ paneli aşağı itebiliriz */
+    }
+    .right-panel {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    .main-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .right-panel {
+        grid-template-columns: 1fr;
+    }
+}/* Giriş Butonu Özel Stili */
+.login-btn {
+    background-color: var(--white) !important;
+    color: var(--secondary) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.login-btn:hover {
+    background-color: var(--light) !important;
+    transform: translateY(-2px);
+}
